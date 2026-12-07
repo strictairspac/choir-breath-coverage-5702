@@ -22,7 +22,8 @@ const AppButton = defineComponent({
 const StatusPill = defineComponent({
   props: { tone: { type: String as PropType<Tone>, default: 'neutral' } },
   setup(props, { slots }) {
-    return () => h(Tag, { class: ['pill', props.tone], size: 'small' }, slots)
+    // 关闭 ElTag 内置缩放过渡：状态切换时即时换色换文，避免新旧标签在过渡期间并存
+    return () => h(Tag, { class: ['pill', props.tone], size: 'small', disableTransitions: true }, slots)
   },
 })
 

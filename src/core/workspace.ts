@@ -16,6 +16,14 @@ export function rowTime(value: string) {
   return new Intl.DateTimeFormat('zh-CN', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value))
 }
 
+export function secondsLabel(value: number, digits = 3) {
+  return Number.isFinite(value) ? value.toFixed(digits) : '—'
+}
+
+export function roleLabel(role: string) {
+  return roles.find(item => item.value === role)?.label ?? role
+}
+
 export function applyTheme() {
   const { hue, surface, ink, chroma } = meta.palette
   const root = document.documentElement
